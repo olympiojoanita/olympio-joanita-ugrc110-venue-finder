@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGRC110 Exam Venue Finder · Olympio Joanita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#A50E1D;--red-d:#7C0A15;--gold:#D4A21F;--gold-l:#F6E7B4;--ink:#2A1114;--white:#FFFFFF;--line:#E7D9D0;--muted:#6B5558}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5}
+header{background:var(--red);color:var(--white);border-bottom:6px solid var(--gold);padding:32px 20px 28px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.1;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;color:var(--gold-l)}
+main{max-width:640px;margin:0 auto;padding:28px 20px 48px}
+.intro{color:var(--muted);margin:0 0 24px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+select,input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--red)}
+button{font:inherit;font-weight:600;width:100%;padding:14px;border:0;border-radius:6px;background:var(--red);color:var(--white);cursor:pointer;border-bottom:4px solid var(--gold)}
+button:hover{background:var(--red-d)}
+#result{margin-top:24px;padding:20px;border:2px dashed var(--line);border-radius:6px;color:var(--muted)}
+#result.found{border:2px solid var(--gold);border-left:8px solid var(--red);background:#FFFCF2;color:var(--ink)}
+#result.missing{border:2px solid var(--red);background:#FFF5F5;color:var(--ink)}
+.venue{font-size:1.6rem;font-weight:800;color:var(--red);margin:2px 0 6px;line-height:1.2}
+.time{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;padding:4px 12px;border-radius:4px;font-size:1.15rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.advice{margin-top:32px;padding-top:20px;border-top:2px solid var(--gold);font-size:.95rem}
+.advice h2{font-size:1.1rem;margin:0 0 8px;color:var(--red)}
+.advice li{margin-bottom:6px}
+footer{background:var(--red-d);color:var(--gold-l);text-align:center;padding:18px 20px;font-size:.9rem}
+footer strong{color:var(--white)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>UGRC110 Exam Venue Finder</h1>
+  <p>Academic Writing I · 19th December 2026</p>
+</div></header>
+
+<main>
+  <p class="intro">Choose your campus, enter your student ID, and see your venue and reporting time.</p>
+
+  <div class="field"><label for="campus">Campus</label><select id="campus"></select></div>
+  <div class="field"><label for="course">Course</label>
+    <select id="course"><option>UGRC110 — Academic Writing I</option></select></div>
+  <div class="field"><label for="sid">Student ID</label>
+    <input id="sid" inputmode="numeric" autocomplete="off" placeholder="Type your student ID"></div>
+  <button id="go" type="button">Find my venue</button>
+
+  <div id="result" role="status" aria-live="polite">Your venue will appear here.</div>
+
+  <section class="advice">
+    <h2>Important examination advice</h2>
+    <ol>
+      <li>Confirm your venue against the official examination timetable.</li>
+      <li>Do not assume classmates share your venue or time.</li>
+      <li>If you reach the area and cannot find the lab, ask campus security or an examination official.</li>
+      <li>Arrive early enough to locate your venue before the exam begins.</li>
+    </ol>
+  </section>
+</main>
+<footer>Created by <strong>Olympio Joanita</strong>. This tool is a guide; the official timetable is final.</footer>
+
+<script>
+/* Each row: [campus, venue, start time, first ID, last ID] — from IA-UGRC110 19th Dec timetable */
+const DATA = [["City Campus","School of Communication Studies","07:30",10908097,22018872],["City Campus","Akuafo Hall Lab","07:30",22020831,22379914],["City Campus","UGITD Lab 3 - Main","08:30",22382063,22537439],["City Campus","UGITD Lab 4A","08:30",22537442,22539021],["City Campus","UGITD Lab 4B","08:30",22539031,22540359],["City Campus","Balme-Knowledge Commons","08:30",22540416,22545616],["City Campus","Balme-IAC Training Lab","08:30",22545645,22547173],["City Campus","Dep't of Geography & Resource","08:30",22547244,22549522],["City Campus","Dept. of Information Studies - Lab 1","08:30",22549556,22550745],["City Campus","Dept. of Information Studies - Lab 2","08:30",22550752,22551876],["City Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","08:30",22551930,22553301],["City Campus","CoE-SCDE Lab","08:30",22553374,22554326],["City Campus","School of Communication Studies","08:30",22554512,22555627],["City Campus","Akuafo Hall Lab","08:30",22555713,22557466],["City Campus","UGITD Lab 3 - Main","09:00",22557500,22563407],["City Campus","UGITD Lab 4A","09:00",22563479,22565145],["City Campus","UGITD Lab 4B","09:00",22565170,22566796],["City Campus","Balme-Knowledge Commons","09:00",22566798,22573643],["City Campus","Balme-IAC Training Lab","09:00",22573687,22575820],["City Campus","Dep't of Geography & Resource","09:00",22575852,22578433],["City Campus","Dept. of Information Studies - Lab 1","09:00",22578434,22579136],["City Campus","Dept. of Information Studies - Lab 2","09:00",22579145,22579880],["City Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","09:00",22579888,22580691],["City Campus","CoE-SCDE Lab","09:00",22580698,22581621],["City Campus","School of Communication Studies","09:00",22581634,22582073],["City Campus","Akuafo Hall Lab","09:00",22582080,22582954],["City Campus","UGITD Lab 3 - Main","09:30",22582956,22590850],["CHS","UGITD Lab 3 - Main","09:30",11124751,22525261],["CHS","UGITD Lab 4A","09:30",22525269,22525625],["CHS","UGITD Lab 4B","09:30",22525630,22525932],["CHS","Balme-Knowledge Commons","09:30",22525934,22527633],["CHS","Balme-IAC Training Lab","09:30",22527638,22528123],["CHS","Dep't of Geography & Resource","09:30",22528162,22529102],["CHS","Dept. of Information Studies - Lab 1","09:30",22529113,22529385],["CHS","Dept. of Information Studies - Lab 2","09:30",22529389,22529653],["CHS","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","09:30",22529657,22530023],["CHS","CoE-SCDE Lab","09:30",22530025,22530376],["CHS","School of Communication Studies","09:30",22530381,22530926],["CHS","Akuafo Hall Lab","09:30",22530938,22531231],["CHS","UGITD Lab 3 - Main","10:00",22531234,22532551],["CHS","UGITD Lab 4A","10:00",22532553,22532799],["CHS","UGITD Lab 4B","10:00",22532808,22533237],["CHS","Balme-Knowledge Commons","10:00",22533264,22534639],["CHS","Balme-IAC Training Lab","10:00",22534658,22535092],["CHS","Dep't of Geography & Resource","10:00",22535100,22592323],["Main Campus","Dept. of Information Studies - Lab 1","10:00",10686161,11038892],["Main Campus","Dept. of Information Studies - Lab 2","10:00",11073714,11298024],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","10:00",11311004,22043811],["Main Campus","CoE-SCDE Lab","10:00",22046391,22143131],["Main Campus","School of Communication Studies","10:00",22146519,22272083],["Main Campus","Akuafo Hall Lab","10:00",22272472,22340380],["Main Campus","UGITD Lab 3 - Main","10:30",22345252,22525389],["Main Campus","UGITD Lab 4A","10:30",22525413,22526305],["Main Campus","UGITD Lab 4B","10:30",22526377,22527548],["Main Campus","Balme-Knowledge Commons","10:30",22527588,22530446],["Main Campus","Balme-IAC Training Lab","10:30",22530469,22531143],["Main Campus","Dep't of Geography & Resource","10:30",22531194,22532775],["Main Campus","Dept. of Information Studies - Lab 1","10:30",22532821,22533197],["Main Campus","Dept. of Information Studies - Lab 2","10:30",22533214,22533592],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","10:30",22533610,22534040],["Main Campus","CoE-SCDE Lab","10:30",22534081,22534494],["Main Campus","School of Communication Studies","10:30",22534511,22534983],["Main Campus","Akuafo Hall Lab","10:30",22534993,22536063],["Main Campus","UGITD Lab 3 - Main","11:00",22536074,22537486],["Main Campus","UGITD Lab 4A","11:00",22537504,22537996],["Main Campus","UGITD Lab 4B","11:00",22538015,22538313],["Main Campus","Balme-Knowledge Commons","11:00",22538344,22539758],["Main Campus","Balme-IAC Training Lab","11:00",22539790,22540124],["Main Campus","Dep't of Geography & Resource","11:00",22540140,22540776],["Main Campus","Dept. of Information Studies - Lab 1","11:00",22540777,22541068],["Main Campus","Dept. of Information Studies - Lab 2","11:00",22541075,22541272],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","11:00",22541287,22541590],["Main Campus","CoE-SCDE Lab","11:00",22541612,22541861],["Main Campus","School of Communication Studies","11:00",22541863,22542187],["Main Campus","Akuafo Hall Lab","11:00",22542189,22542582],["Main Campus","UGITD Lab 3 - Main","11:30",22542583,22544148],["Main Campus","UGITD Lab 4A","11:30",22544149,22544501],["Main Campus","UGITD Lab 4B","11:30",22544532,22545019],["Main Campus","Balme-Knowledge Commons","11:30",22545020,22546436],["Main Campus","Balme-IAC Training Lab","11:30",22546440,22546866],["Main Campus","Dep't of Geography & Resource","11:30",22546867,22547470],["Main Campus","Dept. of Information Studies - Lab 1","11:30",22547480,22547619],["Main Campus","Dept. of Information Studies - Lab 2","11:30",22547625,22547906],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","11:30",22547910,22548091],["Main Campus","CoE-SCDE Lab","11:30",22548123,22548378],["Main Campus","School of Communication Studies","11:30",22548395,22548655],["Main Campus","Akuafo Hall Lab","11:30",22548666,22548914],["Main Campus","UGITD Lab 3 - Main","12:00",22548922,22550223],["Main Campus","UGITD Lab 4A","12:00",22550235,22550546],["Main Campus","UGITD Lab 4B","12:00",22550552,22550980],["Main Campus","Balme-Knowledge Commons","12:00",22550999,22552362],["Main Campus","Balme-IAC Training Lab","12:00",22552374,22552692],["Main Campus","Dep't of Geography & Resource","12:00",22552724,22553429],["Main Campus","Dept. of Information Studies - Lab 1","12:00",22553436,22553690],["Main Campus","Dept. of Information Studies - Lab 2","12:00",22553692,22553937],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","12:00",22553939,22554243],["Main Campus","CoE-SCDE Lab","12:00",22554254,22554422],["Main Campus","School of Communication Studies","12:00",22554428,22554669],["Main Campus","Akuafo Hall Lab","12:00",22554675,22554988],["Main Campus","UGITD Lab 3 - Main","12:30",22555005,22556469],["Main Campus","UGITD Lab 4A","12:30",22556553,22556923],["Main Campus","UGITD Lab 4B","12:30",22556926,22557325],["Main Campus","Balme-Knowledge Commons","12:30",22557331,22558756],["Main Campus","Balme-IAC Training Lab","12:30",22558767,22559085],["Main Campus","Dep't of Geography & Resource","12:30",22559086,22559809],["Main Campus","Dept. of Information Studies - Lab 1","12:30",22559820,22559979],["Main Campus","Dept. of Information Studies - Lab 2","12:30",22559980,22560171],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","12:30",22560173,22560550],["Main Campus","CoE-SCDE Lab","12:30",22560551,22560825],["Main Campus","School of Communication Studies","12:30",22560837,22561084],["Main Campus","Akuafo Hall Lab","12:30",22561090,22561460],["Main Campus","UGITD Lab 3 - Main","13:00",22561487,22562975],["Main Campus","UGITD Lab 4A","12:30",22562976,22563497],["Main Campus","UGITD Lab 4B","12:30",22563505,22563917],["Main Campus","Balme-Knowledge Commons","13:00",22563919,22565756],["Main Campus","Balme-IAC Training Lab","13:00",22565763,22566108],["Main Campus","Dep't of Geography & Resource","13:00",22566116,22566696],["Main Campus","Dept. of Information Studies - Lab 1","13:00",22566705,22566933],["Main Campus","Dept. of Information Studies - Lab 2","13:00",22566941,22567227],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","13:00",22567228,22567578],["Main Campus","CoE-SCDE Lab","13:00",22567601,22567965],["Main Campus","School of Communication Studies","13:00",22567973,22568129],["Main Campus","Akuafo Hall Lab","13:00",22568130,22568401],["Main Campus","UGITD Lab 3 - Main","13:30",22568411,22569904],["Main Campus","UGITD Lab 4A","13:30",22569909,22570380],["Main Campus","UGITD Lab 4B","13:30",22570389,22570954],["Main Campus","Balme-Knowledge Commons","13:30",22570976,22572426],["Main Campus","Balme-IAC Training Lab","13:30",22572434,22572763],["Main Campus","Dep't of Geography & Resource","13:30",22572764,22573197],["Main Campus","Dept. of Information Studies - Lab 1","13:30",22573200,22573511],["Main Campus","Dept. of Information Studies - Lab 2","13:30",22573516,22573784],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","13:30",22573789,22574013],["Main Campus","CoE-SCDE Lab","13:30",22574031,22574233],["Main Campus","School of Communication Studies","13:30",22574262,22574506],["Main Campus","Akuafo Hall Lab","13:30",22574521,22574900],["Main Campus","UGITD Lab 3 - Main","14:00",22574908,22576898],["Main Campus","UGITD Lab 4A","14:00",22576900,22577307],["Main Campus","UGITD Lab 4B","14:00",22577317,22577798],["Main Campus","Balme-Knowledge Commons","14:00",22577806,22578742],["Main Campus","Balme-IAC Training Lab","14:00",22578765,22579052],["Main Campus","Dep't of Geography & Resource","14:00",22579086,22579492],["Main Campus","Dept. of Information Studies - Lab 1","14:00",22579493,22579650],["Main Campus","Dept. of Information Studies - Lab 2","14:00",22579681,22579826],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","14:00",22579827,22580033],["Main Campus","CoE-SCDE Lab","14:00",22580052,22580121],["Main Campus","School of Communication Studies","14:00",22580122,22580289],["Main Campus","Akuafo Hall Lab","14:00",22580306,22580652],["Main Campus","UGITD Lab 3 - Main","14:30",22580666,22581304],["Main Campus","UGITD Lab 4A","14:30",22581315,22581949],["Main Campus","UGITD Lab 4B","14:30",22581952,22582232],["Main Campus","Balme-Knowledge Commons","14:30",22582244,22583042],["Main Campus","Balme-IAC Training Lab","14:30",22583045,22583290],["Main Campus","Dep't of Geography & Resource","14:30",22583301,22583627],["Main Campus","Dept. of Information Studies - Lab 1","14:30",22583637,22583776],["Main Campus","Dept. of Information Studies - Lab 2","14:30",22583781,22583940],["Main Campus","J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","14:30",22583941,22584125],["Main Campus","CoE-SCDE Lab","14:30",22584129,22584217],["Main Campus","School of Communication Studies","14:30",22584219,22590353]];
+
+const $ = id => document.getElementById(id);
+const campuses = ["Main Campus","City Campus","CHS"];
+$("campus").innerHTML = campuses.map(c => `<option>${c}</option>`).join("");
+
+function fmt(t){
+  const [h,m] = t.split(":").map(Number);
+  return `${((h+11)%12)+1}:${String(m).padStart(2,"0")} ${h>=12?"PM":"AM"}`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function find(){
+  const out = $("result");
+  const raw = $("sid").value.trim();
+  if(!/^\d+$/.test(raw)){
+    out.className = "missing";
+    out.textContent = "Enter your student ID using digits only.";
+    return;
+  }
+  const id = Number(raw), campus = $("campus").value;
+  const hits = DATA.filter(r => r[0] === campus && id >= r[3] && id <= r[4]);
+  if(hits.length){
+    out.className = "found";
+    out.innerHTML = hits.map(r => `
+      <div>Your venue</div>
+      <div class="venue">${esc(r[1])}</div>
+      <span class="time">${fmt(r[2])}</span>
+      <dl><dt>Campus</dt><dd>${esc(r[0])}</dd>
+      <dt>Course</dt><dd>UGRC110 — Academic Writing I</dd>
+      <dt>Date</dt><dd>19th December 2026</dd></dl>`).join("<hr>");
+  } else {
+    const other = DATA.filter(r => r[0] !== campus && id >= r[3] && id <= r[4]);
+    out.className = "missing";
+    out.textContent = other.length
+      ? "This ID is not listed under " + campus + ", but it appears under " + [...new Set(other.map(r => r[0]))].join(" and ") + ". Select that campus and search again."
+      : "No venue found for this ID on " + campus + ". Check the ID and campus, or confirm with the official timetable.";
+  }
+}
+$("go").addEventListener("click", find);
+$("sid").addEventListener("keydown", e => { if(e.key === "Enter") find(); });
+</script>
+</body>
+</html>
